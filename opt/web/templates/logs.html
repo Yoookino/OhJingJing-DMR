@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}日志{% endblock %}
+{% block body %}
+<h2>日志</h2>
+<div class="tabs">
+  {% for u in units %}
+  <a class="tab {{ 'on' if u==unit }}" href="{{ url_for('logs', unit=u) }}">{{ u }}</a>
+  {% endfor %}
+</div>
+<div class="card">
+  <form method="post" action="{{ url_for('service_action', unit=unit, action='restart') }}" class="row">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <button class="btn small">重启 {{ unit }}</button>
+    <a class="btn small ghost" href="{{ url_for('logs', unit=unit) }}">刷新</a>
+  </form>
+  <pre class="code log">{{ content }}</pre>
+</div>
+{% endblock %}

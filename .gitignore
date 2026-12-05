@@ -1,0 +1,27 @@
+# 真实配置与密钥（只提交 example / template）
+config/dmrbot.env
+config/*.env
+install.env
+deploy.env
+secrets.env
+*.pem
+*.key
+id_ed25519*
+*.kdbx
+
+# 运行时产物
+backups/
+*.tar.gz
+*.log
+*.wav
+*.raw
+*.ambe
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# 系统
+.DS_Store
+Thumbs.db

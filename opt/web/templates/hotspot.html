@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}热点{% endblock %}
+{% block body %}
+<h2>热点（Raspberry Pi）</h2>
+
+<div class="card">
+  <h3>连接</h3>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="act" value="save_conf">
+    <table class="kv">
+      <tr><td class="k">主机</td><td><input name="host" value="{{ conf.get('host','') }}" placeholder="100.x.x.x 或 192.0.2.10"></td></tr>
+      <tr><td class="k">用户</td><td><input name="user" value="{{ conf.get('user','pi-star') }}"></td></tr>
+      <tr><td class="k">私钥</td><td><input name="key" value="{{ conf.get('key','/var/lib/dmrweb/ssh/id_ed25519') }}"></td></tr>
+    </table>
+    <button class="btn small">保存连接</button>
+    <span class="muted small">VPS 会用这个私钥 SSH 到热点；建议走 Tailscale。</span>
+  </form>
+</div>
+
+{% if conf.get('host') %}
+<div class="card">
+  <div class="svc-head">
+    <h3>状态</h3>
+    <span class="pill {{ 'ok' if status.ok else 'bad' }}">{{ '可达' if status.ok else '不可达' }}</span>
+  </div>
+  <pre class="code">{{ status.raw or status.msg }}</pre>
+  <div class="row">
+    {% for u in ['dmrgateway','mmdvmhost'] %}
+    <form method="post">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="act" value="restart">
+      <input type="hidden" name="unit" value="{{ u }}">
+      <button class="btn small">重启 {{ u }}</button>
+    </form>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h3>/etc/dmrgateway</h3>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="act" value="save_config">
+    <textarea name="content" class="code-edit" spellcheck="false">{{ gw_cfg }}</textarea>
+    <div class="sticky-actions">
+      <button class="btn">写入并重启 DMRGateway</button>
+      <span class="muted small">会覆盖热点上的 /etc/dmrgateway</span>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h3>/etc/mmdvmhost（只读）</h3>
+  <pre class="code">{{ mmm_cfg }}</pre>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,50 @@
+# HBlink3 私有 DMR master — 由 install.sh 生成到 /etc/hblink3/hblink.cfg
+# 只服务两个客户端：热点 __HOTSPOT_ID__ 与 DMRBot __BOT_ID__，只放行 TG __TG__。
+
+[GLOBAL]
+PATH: ./
+PING_TIME: 10
+MAX_MISSED: 6
+USE_ACL: True
+REG_ACL: PERMIT:__HOTSPOT_ID__,__BOT_ID__
+SUB_ACL: PERMIT:__HOTSPOT_ID__,__BOT_ID__
+TGID_TS1_ACL: PERMIT:ALL
+TGID_TS2_ACL: PERMIT:ALL
+
+[REPORTS]
+REPORT: False
+REPORT_INTERVAL: 10
+REPORT_PORT: 4321
+REPORT_CLIENTS: 127.0.0.1
+
+[LOGGER]
+LOG_FILE: /var/log/hblink3/hblink.log
+LOG_HANDLERS: console-timed
+LOG_LEVEL: INFO
+LOG_NAME: HBlink
+
+[ALIASES]
+USE_ALIASES: False
+TRY_DOWNLOAD: False
+PATH: ./
+PEER_FILE: peer_ids.json
+SUBSCRIBER_FILE: subscriber_ids.json
+TGID_FILE: talkgroup_ids.json
+PEER_URL: https://www.radioid.net/static/rptrs.json
+SUBSCRIBER_URL: https://www.radioid.net/static/users.json
+STALE_DAYS: 7
+
+[SERVER-1]
+MODE: SERVER
+ENABLED: True
+REPEAT: True
+MAX_REPEATERS: 10
+IP: 0.0.0.0
+PORT: __PORT__
+PASSPHRASE: __PASSPHRASE__
+GROUP_HANGTIME: 5
+USE_ACL: True
+REG_ACL: PERMIT:__HOTSPOT_ID__,__BOT_ID__
+SUB_ACL: PERMIT:__HOTSPOT_ID__,__BOT_ID__
+TGID_TS1_ACL: PERMIT:ALL
+TGID_TS2_ACL: PERMIT:ALL

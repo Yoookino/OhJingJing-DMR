@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block anon %}
+<div class="login-wrap">
+  <form method="post" class="card login">
+    <h1>🐋 OhJingJing DMR</h1>
+    <p class="muted">DMR × LLM voice gateway</p>
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <input type="password" name="password" placeholder="管理密码" autofocus required>
+    <button class="btn">登录</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}提示词{% endblock %}
+{% block body %}
+<h2>提示词 <span class="muted small">/etc/dmrbot/system_prompt.txt</span></h2>
+<form method="post">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <textarea name="prompt" class="prompt" spellcheck="false">{{ prompt }}</textarea>
+  <div class="sticky-actions">
+    <button class="btn">保存</button>
+    <span class="muted small">重启 dmrbot 后生效</span>
+  </div>
+</form>
+{% endblock %}

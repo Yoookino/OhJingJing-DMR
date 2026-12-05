@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <h2>{{ code }}</h2>
+  <p>{{ msg }}</p>
+  <p><a class="btn ghost" href="{{ url_for('dashboard') }}">回总览</a></p>
+</div>
+{% endblock %}

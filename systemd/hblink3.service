@@ -1,0 +1,18 @@
+[Unit]
+Description=OhJingJing DMR - HBlink3 private master
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dmrbot
+Group=dmrbot
+WorkingDirectory=/opt/hblink3
+ExecStart=/opt/hblink3/venv/bin/python /opt/hblink3/hblink.py -c /etc/hblink3/hblink.cfg
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

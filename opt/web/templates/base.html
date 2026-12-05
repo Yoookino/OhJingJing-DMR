@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}OhJingJing DMR{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.get('auth') %}
+<div class="shell">
+  <aside class="side">
+    <div class="brand">🐋 OhJingJing DMR</div>
+    <nav>
+      <a href="{{ url_for('dashboard') }}" class="{{ 'on' if request.endpoint=='dashboard' }}">总览</a>
+      <a href="{{ url_for('config') }}" class="{{ 'on' if request.endpoint=='config' }}">参数</a>
+      <a href="{{ url_for('prompt') }}" class="{{ 'on' if request.endpoint=='prompt' }}">提示词</a>
+      <a href="{{ url_for('providers') }}" class="{{ 'on' if request.endpoint=='providers' }}">Provider</a>
+      <a href="{{ url_for('memory') }}" class="{{ 'on' if request.endpoint=='memory' }}">对话与档案</a>
+      <a href="{{ url_for('backups') }}" class="{{ 'on' if request.endpoint=='backups' }}">备份</a>
+      <a href="{{ url_for('logs') }}" class="{{ 'on' if request.endpoint=='logs' }}">日志</a>
+      <a href="{{ url_for('hotspot') }}" class="{{ 'on' if request.endpoint=='hotspot' }}">热点</a>
+    </nav>
+    <form method="post" action="{{ url_for('logout') }}" class="logout">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <button class="btn ghost">退出</button>
+    </form>
+  </aside>
+  <main class="main">
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% block body %}{% endblock %}
+    <footer class="foot">DMR AI Gateway · {{ now() }}</footer>
+  </main>
+</div>
+{% else %}
+  {% block anon %}{% endblock %}
+{% endif %}
+</body>
+</html>

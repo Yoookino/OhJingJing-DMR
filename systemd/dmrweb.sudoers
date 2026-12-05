@@ -1,0 +1,11 @@
+# /etc/sudoers.d/dmrweb  — 只允许 Web 端重启这三个服务
+dmrbot ALL=(root) NOPASSWD: \
+  /usr/bin/systemctl restart hblink3, \
+  /usr/bin/systemctl start hblink3, \
+  /usr/bin/systemctl stop hblink3, \
+  /usr/bin/systemctl restart md380-emu, \
+  /usr/bin/systemctl start md380-emu, \
+  /usr/bin/systemctl stop md380-emu, \
+  /usr/bin/systemctl restart dmrbot, \
+  /usr/bin/systemctl start dmrbot, \
+  /usr/bin/systemctl stop dmrbot

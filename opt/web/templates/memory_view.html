@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ name }}{% endblock %}
+{% block body %}
+<h2>{{ name }} <span class="muted small">{{ kind }}</span></h2>
+<div class="card"><pre class="code">{{ body }}</pre></div>
+<p><a class="btn ghost" href="{{ url_for('memory') }}">返回</a></p>
+{% endblock %}

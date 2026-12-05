@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Provider{% endblock %}
+{% block body %}
+<h2>Provider</h2>
+<p class="muted small">密钥只存在 VPS 的 /etc/dmrbot/dmrbot.env（600），页面不回显。</p>
+{% for it in items %}
+<div class="card">
+  <div class="svc-head">
+    <h3>{{ it.name }}</h3>
+    <button class="btn small ghost" onclick="testProvider('{{ it.id }}', this)">测试连通</button>
+  </div>
+  <dl>
+    {% for k, label, ph in it.fields %}
+    <dt>{{ label }}</dt>
+    <dd>
+      {% if 'KEY' in k or 'SECRET' in k %}
+        <code>{{ '已设置' if values[k] else '未设置' }}</code>
+      {% else %}
+        <code>{{ values[k] or '未设置' }}</code>
+      {% endif %}
+    </dd>
+    {% endfor %}
+  </dl>
+  {% if it.fallback %}<p class="muted small">{{ it.fallback }}</p>{% endif %}
+  <div id="r-{{ it.id }}" class="test-result"></div>
+</div>
+{% endfor %}
+<p><a class="btn ghost" href="{{ url_for('config') }}">去「参数」里修改</a></p>
+<script>
+async function testProvider(id, btn){
+  const out = document.getElementById('r-' + id);
+  btn.disabled = true; out.textContent = '测试中…'; out.className = 'test-result';
+  try{
+    const r = await fetch('/providers/test/' + id, {
+      method:'POST',
+      headers:{'X-CSRF':'{{ csrf_token() }}'}
+    });
+    const j = await r.json();
+    out.textContent = (j.ok ? '✅ ' : '❌ ') + j.msg;
+    out.className = 'test-result ' + (j.ok ? 'ok' : 'bad');
+  }catch(e){ out.textContent = '请求失败：' + e; out.className='test-result bad'; }
+  btn.disabled = false;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}备份{% endblock %}
+{% block body %}
+<h2>备份与回滚</h2>
+<form method="post" action="{{ url_for('backup_create') }}" class="row">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <input name="note" placeholder="备注（可选）">
+  <button class="btn">创建备份</button>
+</form>
+<div class="card">
+<table class="list">
+  <tr><th>文件</th><th>大小</th><th>时间</th><th>操作</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.name }}</td>
+    <td>{{ (r.size / 1024)|round(1) }} KB</td>
+    <td>{{ r.mtime }}</td>
+    <td class="actions">
+      <a class="btn small ghost" href="{{ url_for('backup_download', name=r.name) }}">下载</a>
+      <form method="post" action="{{ url_for('backup_restore', name=r.name) }}"
+            onsubmit="return confirm('恢复会覆盖当前配置并重启服务，确定？')">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <button class="btn small">恢复</button>
+      </form>
+      <form method="post" action="{{ url_for('backup_delete', name=r.name) }}"
+            onsubmit="return confirm('删除这个备份？')">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <button class="btn small ghost">删除</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4" class="muted">还没有备份</td></tr>
+  {% endfor %}
+</table>
+</div>
+<p class="muted small">备份包含：/etc/dmrbot、/etc/hblink3、/opt/dmrbot 脚本、用户档案、systemd unit 副本。</p>
+{% endblock %}

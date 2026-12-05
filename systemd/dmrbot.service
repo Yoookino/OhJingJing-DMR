@@ -1,0 +1,27 @@
+[Unit]
+Description=OhJingJing DMR - DMRBot voice client
+After=network-online.target hblink3.service md380-emu.service
+Wants=network-online.target
+Requires=hblink3.service md380-emu.service
+
+[Service]
+Type=simple
+User=dmrbot
+Group=dmrbot
+WorkingDirectory=/opt/dmrbot
+EnvironmentFile=/etc/dmrbot/dmrbot.env
+Environment=PATH=/opt/dmrbot/venv/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/opt/dmrbot/run-dmrbot.sh
+Restart=always
+RestartSec=3
+# token 缓存目录
+RuntimeDirectory=dmrbot
+RuntimeDirectoryMode=0750
+# /var/lib/dmrbot（对话记忆）由 systemd 创建并归 dmrbot 所有
+StateDirectory=dmrbot
+StateDirectoryMode=0750
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

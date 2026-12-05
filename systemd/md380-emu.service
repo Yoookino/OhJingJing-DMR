@@ -1,0 +1,16 @@
+[Unit]
+Description=OhJingJing DMR - md380-emu AMBEServer
+After=network.target
+
+[Service]
+Type=simple
+User=dmrbot
+Group=dmrbot
+WorkingDirectory=/opt/md380-emu
+ExecStart=/opt/md380-emu/md380-emu -s 2470
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

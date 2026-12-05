@@ -1,0 +1,20 @@
+[Unit]
+Description=OhJingJing DMR - Web Admin
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dmrbot
+Group=dmrbot
+WorkingDirectory=/opt/dmrweb
+EnvironmentFile=-/etc/dmrweb/web.env
+ExecStart=/opt/dmrweb/venv/bin/python /opt/dmrweb/app.py
+Restart=always
+RestartSec=3
+# 需要 sudo -n systemctl 重启服务，故不能开 NoNewPrivileges
+NoNewPrivileges=false
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

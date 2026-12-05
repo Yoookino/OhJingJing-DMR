@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}总览{% endblock %}
+{% block body %}
+<h2>总览</h2>
+<div class="grid">
+  {% for s in states %}
+  <div class="card svc">
+    <div class="svc-head">
+      <strong>{{ s.unit }}</strong>
+      <span class="pill {{ 'ok' if s.active=='active' else 'bad' }}">{{ s.active }}</span>
+    </div>
+    <div class="muted small">{{ s.sub }}{% if s.pid and s.pid != '0' %} · pid {{ s.pid }}{% endif %}</div>
+    <div class="row">
+      <form method="post" action="{{ url_for('service_action', unit=s.unit, action='restart') }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <button class="btn small">重启</button>
+      </form>
+      <a class="btn small ghost" href="{{ url_for('logs', unit=s.unit) }}">日志</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h3>系统</h3>
+    <dl>
+      <dt>主机</dt><dd>{{ info.hostname }}</dd>
+      <dt>已运行</dt><dd>{{ (info.uptime|float // 3600)|int }} 小时</dd>
+      <dt>档案数</dt><dd>{{ info.profiles }}</dd>
+      <dt>备份数</dt><dd>{{ info.backups }}</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h3>Tailscale</h3>
+    {% if info.tailscale.ok %}
+      <p>本机 IP：<code>{{ info.tailscale.ip }}</code></p>
+      <p class="muted small">在线节点：{{ info.tailscale.peers|join('、') or '无' }}</p>
+    {% else %}
+      <p class="muted">{{ info.tailscale.msg }}</p>
+    {% endif %}
+  </div>
+  <div class="card">
+    <h3>快捷操作</h3>
+    <form method="post" action="{{ url_for('backup_create') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <button class="btn">立即备份</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

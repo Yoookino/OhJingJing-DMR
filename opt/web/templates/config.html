@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}参数{% endblock %}
+{% block body %}
+<h2>参数 <span class="muted small">/etc/dmrbot/dmrbot.env</span></h2>
+<form method="post">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  {% for g in groups %}
+  <div class="card">
+    <h3>{{ g.name }}</h3>
+    <table class="kv">
+      {% for it in g['items'] %}
+      <tr>
+        <td class="k"><label for="v_{{ it.key }}">{{ it.key }}</label></td>
+        <td>
+          <input type="hidden" name="k_{{ it.key }}" value="1">
+          {% if is_secret(it.key) %}
+            <input id="v_{{ it.key }}" name="v_{{ it.key }}" type="password"
+                   placeholder="已设置，留空不修改" autocomplete="new-password">
+          {% elif it.value|length > 60 %}
+            <textarea id="v_{{ it.key }}" name="v_{{ it.key }}" rows="3">{{ it.value }}</textarea>
+          {% else %}
+            <input id="v_{{ it.key }}" name="v_{{ it.key }}" value="{{ it.value }}">
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endfor %}
+  <div class="card">
+    <h3>新增参数</h3>
+    <div class="row">
+      <input name="add_key" placeholder="KEY（A-Z0-9_）" class="narrow">
+      <input name="add_val" placeholder="值">
+    </div>
+    <p class="muted small">例如新增 OpenAI 兼容端点：LLM_BASE_URL / LLM_API_KEY / LLM_MODEL</p>
+  </div>
+  <div class="sticky-actions">
+    <button class="btn">保存</button>
+    <span class="muted small">保存后到「总览」重启 dmrbot 生效</span>
+  </div>
+</form>
+{% endblock %}
